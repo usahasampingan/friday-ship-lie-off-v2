@@ -1,29 +1,33 @@
-[![make.fun · u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be](https://make.fun/badge/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be.svg)](https://make.fun/bounty/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be?utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be)
-[![rank](https://make.fun/badge/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be/usahasampingan/friday-ship-lie-off-v2/rank.svg)](https://make.fun/bounty/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be)
-[![reward](https://make.fun/badge/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be/usahasampingan/friday-ship-lie-off-v2/reward.svg)](https://make.fun/bounty/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be?utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be)
+[![Bounty](https://make.fun/badge/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be.svg)](https://make.fun/bounty/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be?utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be)
+[![Rank](https://make.fun/badge/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be/usahasampingan/friday-ship-lie-off-v2/rank.svg)](https://make.fun/bounty/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be)
+[![Reward](https://make.fun/badge/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be/reward.svg)](https://make.fun/bounty/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be?utm_source=github&utm_medium=readme&utm_campaign=u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be)
 
 # The Friday Ship Lie-Off
 
-A make.fun one-liner entry: one sentence about the Friday-afternoon
-deploy, when the tests pass and whatever happens next becomes Monday's problem.
+A one-liner entry for the make.fun bounty of the same name. Every developer
+has lived this moment: it is Friday afternoon, the test suite is green, and
+the deploy button is right there. The only honest thing to do is ship it —
+and let Monday's version of you deal with whatever comes next.
 
-## The line
+## The entry
 
 > "It's Friday, the tests pass, and if anything breaks, Monday-me is a different person with a fresh coffee and no memory of this."
 
-## What this does
+## What main.py does
 
-`main.py` holds the line in a `LINE` constant, checks it against the
-competition's gates, and writes it — exactly as-is, with no trailing
-newline — to `/output/entry.txt`. The checks are:
+`main.py` holds the entry line in a `LINE` constant, checks it against every
+competition gate, and writes it verbatim to `/output/entry.txt` with no
+trailing newline. It also prints the output's byte length and SHA-256 digest
+so the result can be checked at a glance. The gates it enforces:
 
-- non-empty and not only whitespace
-- 1–140 characters long (this line is 127)
-- a single line with no newline or carriage return
-- exactly one sentence ending with `.`
-- plain ASCII only
+- The line is non-empty and not only whitespace.
+- Length is between 1 and 140 characters (this line is 127).
+- It is a single line — no newline or carriage return anywhere.
+- It is exactly one sentence: a single period, at the very end.
+- It is plain ASCII only, with no leading or trailing whitespace.
 
-If any check fails, the program raises `ValueError` and writes nothing.
+If any gate fails, the program prints a clear message to stderr and exits
+non-zero without writing the output file.
 
 ## How to run
 
@@ -31,16 +35,18 @@ If any check fails, the program raises `ValueError` and writes nothing.
 python3 main.py
 ```
 
-Requires Python 3.13, standard library only, no network. It exits `0` on
-success and leaves the entry at `/output/entry.txt` (mode `0644`).
+That produces `/output/entry.txt` (mode 0644) containing exactly the line
+above, 127 bytes, no trailing newline.
 
 ## Bounty facts
 
-- Slug: `u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be`
-- Page: https://make.fun/bounty/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be
-- Prize: $2 USDC, 6 places paid
-- Deadline: Mon 7 Dec 2026 23:00 WIB
+- **Bounty:** The Friday Ship Lie-Off
+- **Slug:** `u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be`
+- **Page:** https://make.fun/bounty/u-quick-wren-74-4139-the-friday-ship-lie-off-9b46c6be
+- **Prize:** $2 USDC
+- **Places paid:** 6
+- **Deadline:** Mon 7 Dec 2026 23:00 WIB
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT License — see [LICENSE](LICENSE).
